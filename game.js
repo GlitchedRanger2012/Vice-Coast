@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import Peer from 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+import Peer from 'https://esm.sh/peerjs@1.5.4';
 
 const mount=document.querySelector('#game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc6d0);scene.fog=new THREE.Fog(0x9bc6d0,95,330);
@@ -93,7 +93,7 @@ function wireConn(conn,toHost){conn.on('open',()=>{if(toHost){setNet('Connected 
 function showRemote(msg){if(!remotePlayers.has(msg.id)){let n=makePerson(msg.x,msg.z,true);remotePlayers.set(msg.id,n);updateHUD()}let r=remotePlayers.get(msg.id);r.mesh.position.set(msg.x,0,msg.z);r.mesh.rotation.y=msg.angle||0}
 function sendState(){let msg={type:'state',id:myId,x:player.x,z:player.z,angle:player.angle,car:!!player.car};if(isHost){for(const c of connections.values())if(c.open)c.send(msg)}else if(hostConn?.open)hostConn.send(msg)}
 document.querySelector('#host').onclick=hostRoom;document.querySelector('#join').onclick=connectRoom;
-const clockEl=document.querySelector('#clock');let clock=8*60;
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);move(dt);updateNPCs(dt);updateCamera();clock+=dt*2;let m=Math.floor(clock)%1440;clockEl.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let near=interiors.some(d=>Math.hypot(d.x-player.x,d.z-player.z)<5)||cars.some(c=>!c.occupied&&Math.hypot(c.x-player.x,c.z-player.z)<5);document.querySelector('#prompt').style.opacity=near||player.car||player.interior?'1':'0';document.querySelector('#prompt').textContent=player.interior?'E — Exit interior':player.car?'E — Leave vehicle':'E — Enter nearby car / building';if(Date.now()-lastNet>80){sendState();lastNet=Date.now()}renderer.render(scene,camera)}
+const clockEl=document.querySelector('#clock');let gameMinutes=8*60;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);move(dt);updateNPCs(dt);updateCamera();gameMinutes+=dt*2;let m=Math.floor(gameMinutes)%1440;clockEl.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let near=interiors.some(d=>Math.hypot(d.x-player.x,d.z-player.z)<5)||cars.some(c=>!c.occupied&&Math.hypot(c.x-player.x,c.z-player.z)<5);document.querySelector('#prompt').style.opacity=near||player.car||player.interior?'1':'0';document.querySelector('#prompt').textContent=player.interior?'E — Exit interior':player.car?'E — Leave vehicle':'E — Enter nearby car / building';if(Date.now()-lastNet>80){sendState();lastNet=Date.now()}renderer.render(scene,camera)}
 const clock=new THREE.Clock();animate();updateHUD();toast('Welcome to Vice Coast. Click the world to look around.');
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});

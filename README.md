@@ -46,4 +46,4 @@ Then open `http://localhost:8000`.
 - PeerJS room hosting/joining with remote player avatars
 
 ## Notes / next steps
-This is an early playable foundation, not a full commercial-scale game. It does not include Rockstar assets, GTA story content, voice chat, persistent accounts, anti-cheat, dedicated servers, advanced vehicle physics, or a complete mission system. The city is generated locally in each browser, so the same room code is best used with the same build/version.
+This is an early playable foundation, not a full commercial-scale game. The browser build uses Three.js and PeerJS as ES modules. It does not include Rockstar assets, GTA story content, voice chat, persistent accounts, anti-cheat, dedicated servers, advanced vehicle physics, or a complete mission system. The city is generated locally in each browser, so the same room code is best used with the same build/version.
